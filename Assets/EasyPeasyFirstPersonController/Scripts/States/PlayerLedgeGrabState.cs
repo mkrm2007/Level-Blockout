@@ -71,7 +71,7 @@ namespace EasyPeasyFirstPersonController
                     }
                 }
                 
-                if (ctx.input.crouch) 
+                if (ctx.input.drop)
                 {
                     ctx.currentLedgeCooldown = 0.5f;
                     SwitchState(factory.Fall());

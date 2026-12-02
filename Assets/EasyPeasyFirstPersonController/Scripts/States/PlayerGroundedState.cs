@@ -26,28 +26,6 @@ namespace EasyPeasyFirstPersonController
             ctx.currentBobSpeed = ctx.bobSpeed * (isSprinting ? 1.3f : 1f);
             ctx.targetTilt = 0;
 
-            ctx.targetCameraY = ctx.standingCameraHeight;
-
-            if (ctx.enableSmoothCrouch)
-            {
-                ctx.characterController.height = Mathf.MoveTowards(
-                    ctx.characterController.height,
-                    ctx.standingCharacterControllerHeight,
-                    Time.deltaTime * ctx.crouchTransitionSpeed
-                );
-
-                ctx.characterController.center = Vector3.MoveTowards(
-                    ctx.characterController.center,
-                    ctx.standingCharacterControllerCenter,
-                    Time.deltaTime * (ctx.crouchTransitionSpeed / 2f)
-                );
-            }
-            else
-            {
-                ctx.characterController.height = ctx.standingCharacterControllerHeight;
-                ctx.characterController.center = ctx.standingCharacterControllerCenter;
-            }
-
             Vector2 input = ctx.input.moveInput;
             Vector3 targetMove = ctx.transform.right * input.x + ctx.transform.forward * input.y;
             
@@ -76,23 +54,10 @@ namespace EasyPeasyFirstPersonController
             {
                 SwitchState(factory.Jumping());
             }
-            else if (ctx.input.slide && ctx.input.sprint)
-            {
-                SwitchState(factory.Sliding());
-            }
             else if (!ctx.isGrounded)
             {
                 SwitchState(factory.Fall());
             }
-            else if (ctx.input.crouch && ctx.isGrounded)
-            {
-                SwitchState(factory.Crouching());
-            }
-            else if (ctx.isInWater)
-            {
-                SwitchState(factory.Swimming());
-            }
-
         }
     }
 }

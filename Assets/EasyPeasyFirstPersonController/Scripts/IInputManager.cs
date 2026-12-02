@@ -8,7 +8,7 @@ namespace EasyPeasyFirstPersonController
         Vector2 lookInput { get; }
         bool jump { get; }
         bool sprint { get; }
-        bool crouch { get; }
-        bool slide { get; }
+        /// <summary>Let go of a hang point / ledge (Left Ctrl or C).</summary>
+        bool drop { get; }
     }
 }

@@ -63,19 +63,7 @@ namespace EasyPeasyFirstPersonController
             }
         }
 
-        public bool crouch
-        {
-            get
-            {
-#if ENABLE_INPUT_SYSTEM
-                return Keyboard.current != null && (Keyboard.current.leftCtrlKey.isPressed || Keyboard.current.cKey.isPressed);
-#else
-                return Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.C);
-#endif
-            }
-        }
-
-        public bool slide
+        public bool drop
         {
             get
             {
